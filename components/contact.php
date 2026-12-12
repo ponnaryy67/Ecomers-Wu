@@ -13,9 +13,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send_message'])) {
     if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $subject === '' || $message === '') {
         $error = 'Please fill in every field with a valid email.';
     } else {
-        $conn->prepare('INSERT INTO messages (name, email, subject, message) VALUES (?, ?, ?, ?)')
-             ->execute([$name, $email, $subject, $message]);
-        $sent = true;
+        try {
+            $stmt = $conn->prepare('INSERT INTO messages (name, email, subject, message) VALUES (?, ?, ?, ?)');
+            $stmt->execute([$name, $email, $subject, $message]);
+            $sent = true;
+            $_POST = [];
+        } catch (Throwable $e) {
+            error_log('Contact form error: ' . $e->getMessage());
+            $error = 'Could not send your message. Please try again later.';
+        }
     }
 }
 ?>
@@ -54,3 +60,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send_message'])) {
     </div>
   </div>
 </div>
+
+
