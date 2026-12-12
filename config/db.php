@@ -21,7 +21,5 @@ try {
     error_log($e->getMessage());
     die("Connection failed");
 }
-?>
-
 
 
