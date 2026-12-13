@@ -396,13 +396,24 @@ if (!empty($_SESSION['cart'])) {
         }
     }
 
+    /* Mobile */
     @media (max-width: 700px) {
+        html,
         body {
-            padding-top: 106px;
-            overflow-x: hidden;
+            max-width: 100%;
+            overflow-x: clip !important;
         }
 
-        .main-header {
+        body {
+            padding-top: 106px;
+        }
+
+        header.main-header {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0;
+            right: 0;
+            width: 100%;
             padding: 8px 14px 10px;
         }
 
@@ -444,7 +455,7 @@ if (!empty($_SESSION['cart'])) {
             width: 100%;
             height: 36px;
             padding: 5px 12px 5px 34px;
-            font-size: 14px;
+            font-size: 16px;
         }
 
         .action-icon-btn {
@@ -504,10 +515,13 @@ if (!empty($_SESSION['cart'])) {
             max-width: 350px;
         }
     }
+
+      @view-transition {
+        navigation: auto;
+    }
 </style>
 
 <!-- Backdrop Blur Element -->
- 
 <div class="cart-backdrop" id="cartBackdrop"></div>
 
 <header class="main-header">
@@ -896,6 +910,7 @@ if (!empty($_SESSION['cart'])) {
 </script>
 
 <script src="wishlist.js" defer></script>
+
 
 
 
