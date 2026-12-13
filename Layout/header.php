@@ -519,6 +519,18 @@ if (!empty($_SESSION['cart'])) {
       @view-transition {
         navigation: auto;
     }
+
+        @media (max-width: 700px) {
+        .main-header::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 100%;
+            height: 120px;
+            background-color: #618281;
+        }
+    }
 </style>
 
 <!-- Backdrop Blur Element -->
